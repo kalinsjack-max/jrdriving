@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JR DRIVING CENTER</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://i.ibb.co.com/LhkVSRRd/Gemini-Generated-Image-51sxco51sxco51sx-removebg-preview.png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --cyan: #00e5ff;
+            --dark: #0a0f1a;
+            --darker: #05080f;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+            background-color: var(--darker);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Sophisticated Hero */
+        .hero-section {
+            background: linear-gradient(rgba(5, 8, 15, 0.7), rgba(5, 8, 15, 0.9)), url('https://images.unsplash.com/photo-1449960232330-79ba6962296a?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .nav-glass {
+            background: rgba(5, 8, 15, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .cyan-glow {
+            filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.5));
+        }
+
+        .text-glow {
+            text-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+        }
+
+        .card-premium {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-premium:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--cyan);
+            transform: translateY(-10px);
+        }
+
+        .btn-cyan {
+            background-color: var(--cyan);
+            color: #000;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px -10px rgba(0, 229, 255, 0.6);
+        }
+
+        .btn-cyan:hover {
+            background-color: #fff;
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px -10px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Seamless Section Transitions */
+        section {
+            position: relative;
+            z-index: 10;
+        }
+
+        .instructor-img-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: -10px;
+            border: 2px solid var(--cyan);
+            border-radius: 2rem;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .developed-credit {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 6px 16px;
+            border-radius: 100px;
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .developed-credit:hover {
+            background: rgba(0, 229, 255, 0.1);
+            border-color: var(--cyan);
+            transform: translateY(-2px);
+        }
+
+        .footer-link {
+            transition: all 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--cyan);
+            padding-left: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-6">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#home" class="flex items-center space-x-4 group">
+                <img src="https://i.ibb.co.com/LhkVSRRd/Gemini-Generated-Image-51sxco51sxco51sx-removebg-preview.png" 
+                     alt="JR Logo" class="h-14 w-auto cyan-glow">
+                <div class="flex flex-col">
+                    <span class="text-2xl font-extrabold text-white tracking-tighter leading-none">JR <span class="text-[#00e5ff]">DRIVING</span></span>
+                    <span class="text-[9px] text-gray-500 uppercase tracking-[0.5em] font-bold mt-1">Center</span>
+                </div>
+            </a>
+            
+            <div class="hidden lg:flex space-x-12 text-[10px] font-black text-white uppercase tracking-[0.3em] items-center">
+                <a href="#home" class="hover:text-[#00e5ff] transition-all">Home</a>
+                <a href="#about" class="hover:text-[#00e5ff] transition-all">Instructor</a>
+                <a href="#services" class="hover:text-[#00e5ff] transition-all">Programs</a>
+                <a href="#contact" class="px-8 py-3 bg-[#00e5ff] text-black rounded-full hover:bg-white transition-all transform hover:-translate-y-1">Enroll Now</a>
+            </div>
+
+            <button class="lg:hidden text-white text-2xl" id="menuBtn">
+                <i class="fas fa-bars-staggered"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden absolute top-full left-0 w-full bg-slate-950 border-t border-white/5 flex flex-col items-center py-12 space-y-8 lg:hidden shadow-2xl backdrop-blur-2xl">
+            <a href="#home" class="mobile-link text-white text-lg font-bold">Home</a>
+            <a href="#about" class="mobile-link text-white text-lg font-bold">Instructor</a>
+            <a href="#services" class="mobile-link text-white text-lg font-bold">Programs</a>
+            <a href="#contact" class="mobile-link text-[#00e5ff] text-xl font-black">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section min-h-screen flex items-center">
+        <div class="container mx-auto px-6 pt-24">
+            <div class="max-w-5xl">
+                <div class="inline-flex items-center space-x-3 px-5 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md text-[#00e5ff] text-[10px] font-bold uppercase mb-10 tracking-[0.4em]">
+                    <span class="w-2 h-2 rounded-full bg-[#00e5ff] shadow-[0_0_10px_#00e5ff]"></span>
+                    <span>Enrollment is open.</span>
+                </div>
+                <h1 class="text-7xl md:text-9xl font-extrabold text-white leading-[0.95] mb-10 tracking-tighter">
+                    Drive with <br><span class="text-[#00e5ff] text-glow italic font-light">Elegance.</span>
+                </h1>
+                <p class="text-xl md:text-3xl text-gray-400 mb-14 leading-relaxed max-w-3xl font-light">
+                    Premium automotive instruction from the division's leading expert, <span class="text-white font-semibold underline decoration-[#00e5ff]">Jannatul Kabir</span>. We don't just teach driving; we craft masters of the road.
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-6 sm:space-y-0 sm:space-x-8">
+                    <a href="tel:+8801644937214" class="px-12 py-6 btn-cyan font-black rounded-2xl flex items-center justify-center uppercase tracking-[0.2em] text-xs">
+                        <i class="fas fa-phone-alt mr-4"></i> Call Center
+                    </a>
+                    <a href="#about" class="px-12 py-6 border border-white/20 text-white font-bold rounded-2xl hover:bg-white hover:text-black transition-all flex items-center justify-center uppercase tracking-[0.2em] text-xs">
+                        Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <div class="bg-[#05080f] py-24 border-y border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-16 text-center">
+                <div>
+                    <h3 class="text-6xl font-black text-white mb-2 italic">15+</h3>
+                    <p class="text-gray-500 text-[10px] font-bold uppercase tracking-[0.4em]">Years Mastery</p>
+                </div>
+                <div>
+                    <h3 class="text-6xl font-black text-[#00e5ff] mb-2 italic">5k</h3>
+                    <p class="text-gray-500 text-[10px] font-bold uppercase tracking-[0.4em]">Expert Graduates</p>
+                </div>
+                <div>
+                    <h3 class="text-6xl font-black text-white mb-2 italic">100%</h3>
+                    <p class="text-gray-500 text-[10px] font-bold uppercase tracking-[0.4em]">Success Rate</p>
+                </div>
+                <div>
+                    <h3 class="text-6xl font-black text-[#00e5ff] mb-2 italic">Elite</h3>
+                    <p class="text-gray-500 text-[10px] font-bold uppercase tracking-[0.4em]">Academy Status</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructor Section -->
+    <section id="about" class="py-32 lg:py-48 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-24 lg:gap-32">
+                <div class="w-full lg:w-5/12 relative">
+                    <div class="instructor-img-wrapper relative z-10">
+                        <img src="https://i.ibb.co.com/vvhWGjX7/jannat.jpg" 
+                             alt="Jannatul Kabir" 
+                             class="rounded-[2rem] shadow-[0_50px_100px_-20px_rgba(0,0,0,0.3)] w-full h-[550px] lg:h-[750px] object-cover transition-all duration-700 hover:brightness-110">
+                        <div class="absolute -bottom-10 -right-10 bg-[#00e5ff] p-10 rounded-[2rem] shadow-2xl hidden lg:block">
+                            <i class="fas fa-quote-left text-black text-4xl mb-4 block"></i>
+                            <p class="text-black font-black text-xs uppercase tracking-widest leading-relaxed">Top Rated <br>Instructor <br>In Dhaka</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full lg:w-7/12">
+                    <div class="inline-block py-2 px-6 rounded-full bg-black text-white text-[10px] font-black uppercase tracking-[0.4em] mb-10">Chief Instructor Profile</div>
+                    <h2 class="text-6xl lg:text-8xl font-black text-black leading-[0.9] mb-12 tracking-tighter text-glow">Jannatul <br><span class="text-gray-300 font-light italic">Kabir.</span></h2>
+                    <p class="text-2xl text-gray-600 mb-12 leading-relaxed italic font-medium border-l-8 border-[#00e5ff] pl-10">
+                        "Real driving isn't about speed; it's about control and absolute safety. My goal is to build road leaders, not just license holders."
+                    </p>
+                    <p class="text-gray-500 text-lg mb-14 leading-relaxed font-light max-w-xl">
+                        With over 15 years of professional automotive training, Jannatul Kabir has developed a bespoke instruction style that eliminates anxiety and accelerates the learning curve. He is recognized as a master trainer in defensive driving and vehicle mechanics.
+                    </p>
+                    <div class="flex items-center space-x-10">
+                        <a href="https://wa.me/8801644937214" class="inline-flex items-center space-x-6 group">
+                            <div class="w-16 h-16 rounded-full border-2 border-black flex items-center justify-center text-2xl group-hover:bg-black group-hover:text-white transition-all duration-500">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <span class="text-black font-black uppercase tracking-widest text-xs">Direct WhatsApp Inquiry</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section id="services" class="py-32 lg:py-48 bg-[#0a0f1a] relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(0,229,255,0.05),transparent)]"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row justify-between items-end mb-32 gap-10">
+                <div class="max-w-3xl">
+                    <span class="text-[#00e5ff] font-black uppercase tracking-[0.4em] text-[10px] mb-6 block">Our Expertise</span>
+                    <h2 class="text-6xl lg:text-8xl font-black text-white tracking-tighter italic leading-none">Designed to <br><span class="font-light">Perfect.</span></h2>
+                </div>
+                <p class="text-gray-400 max-w-sm text-lg font-light leading-relaxed">Bespoke training modules ranging from complete beginners to advanced license preparation and highway mastery.</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-12">
+                <div class="card-premium p-14 rounded-[3rem]">
+                    <div class="w-20 h-20 rounded-3xl bg-[#00e5ff] flex items-center justify-center text-black text-3xl mb-12">
+                        <i class="fas fa-car-side"></i>
+                    </div>
+                    <h3 class="text-3xl font-black text-white mb-6 uppercase tracking-tighter">Elite <br>Beginner</h3>
+                    <p class="text-gray-400 mb-12 text-sm leading-relaxed">Comprehensive 30-day program. Absolute mastery from basic ignition to high-density city traffic navigation.</p>
+                    <a href="#contact" class="flex items-center text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 hover:text-white transition-all">
+                        Enroll Now <i class="fas fa-arrow-right ml-4 text-[#00e5ff]"></i>
+                    </a>
+                </div>
+
+                <div class="card-premium p-14 rounded-[3rem] bg-gradient-to-br from-[#00e5ff]/20 to-transparent border-[#00e5ff]/30">
+                    <div class="w-20 h-20 rounded-3xl bg-white flex items-center justify-center text-black text-3xl mb-12 shadow-2xl">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h3 class="text-3xl font-black text-white mb-6 uppercase tracking-tighter italic">License <br>Mastery</h3>
+                    <p class="text-gray-300 mb-12 text-sm leading-relaxed">Intensive focus on BRTA examination protocols. We guarantee L-parking, mock trials, and theory test success.</p>
+                    <a href="#contact" class="flex items-center text-[10px] font-black uppercase tracking-[0.3em] text-[#00e5ff]">
+                        Start Training <i class="fas fa-arrow-right ml-4 text-white"></i>
+                    </a>
+                </div>
+
+                <div class="card-premium p-14 rounded-[3rem]">
+                    <div class="w-20 h-20 rounded-3xl bg-white/5 flex items-center justify-center text-[#00e5ff] text-3xl mb-12">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <h3 class="text-3xl font-black text-white mb-6 uppercase tracking-tighter">Highway <br>Expert</h3>
+                    <p class="text-gray-400 mb-12 text-sm leading-relaxed">Exclusive for licensed drivers who seek absolute confidence on high-speed highways and long-range travel.</p>
+                    <a href="#contact" class="flex items-center text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 hover:text-white transition-all">
+                        Learn More <i class="fas fa-arrow-right ml-4 text-[#00e5ff]"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 lg:py-48 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-7xl mx-auto bg-black rounded-[4rem] overflow-hidden flex flex-col lg:flex-row shadow-[0_100px_150px_-50px_rgba(0,0,0,0.4)]">
+                <div class="lg:w-1/2 p-16 lg:p-24 relative bg-[#00e5ff]/5">
+                    <h2 class="text-6xl lg:text-8xl font-black text-white tracking-tighter italic mb-12">Begin Your <br><span class="text-[#00e5ff] font-light">Journey.</span></h2>
+                    <p class="text-gray-400 text-xl mb-20 font-light max-w-sm">Secure your slot for the next training session. Limited availability for personalized instruction.</p>
+                    
+                    <div class="space-y-16">
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-[#00e5ff] text-2xl mr-8">
+                                <i class="fas fa-phone-volume"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-black uppercase tracking-[0.4em] text-gray-600 mb-2">Direct Booking</p>
+                                <a href="tel:+8801644937214" class="text-3xl font-black text-white hover:text-[#00e5ff] transition-all">+8801644937214</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-[#00e5ff] text-2xl mr-8">
+                                <i class="fas fa-map-marked-alt"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-black uppercase tracking-[0.4em] text-gray-600 mb-2">Location</p>
+                                <p class="text-3xl font-black text-white">West Bandutia, Manikganj Sadar, Manikganj</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:w-1/2 p-16 lg:p-24 border-l border-white/5">
+                    <form id="contactForm" class="space-y-12">
+                        <div class="group">
+                            <label class="text-[10px] font-black uppercase tracking-[0.4em] text-gray-500 mb-4 block transition-all group-focus-within:text-[#00e5ff]">Full Name</label>
+                            <input type="text" id="formName" required class="w-full bg-transparent border-b-2 border-gray-800 focus:border-[#00e5ff] py-6 text-white outline-none transition-all placeholder:text-gray-800 text-2xl font-bold" placeholder="E.g. Jannatul Kabir">
+                        </div>
+                        <div class="group">
+                            <label class="text-[10px] font-black uppercase tracking-[0.4em] text-gray-500 mb-4 block transition-all group-focus-within:text-[#00e5ff]">Contact Number</label>
+                            <input type="tel" id="formPhone" required class="w-full bg-transparent border-b-2 border-gray-800 focus:border-[#00e5ff] py-6 text-white outline-none transition-all placeholder:text-gray-800 text-2xl font-bold" placeholder="+880 1XXX-XXXXXX">
+                        </div>
+                        <div class="pt-10">
+                            <button type="button" onclick="handleSubmit()" class="w-full py-8 bg-white text-black font-black rounded-[2rem] uppercase tracking-[0.5em] text-[10px] hover:bg-[#00e5ff] hover:scale-[1.02] active:scale-95 transition-all shadow-2xl">
+                                Confirm Application
+                            </button>
+                        </div>
+                        <div id="status" class="hidden text-center text-[10px] font-black uppercase tracking-[0.4em] py-6 rounded-2xl transition-all"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Footer (Updated & More Beautiful) -->
+    <footer class="bg-[#05080f] pt-40 pb-16 border-t border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-20 mb-28">
+                <!-- Branding -->
+                <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
+                    <img src="https://i.ibb.co.com/LhkVSRRd/Gemini-Generated-Image-51sxco51sxco51sx-removebg-preview.png" 
+                         alt="Footer Logo" class="h-24 mb-10 cyan-glow">
+                    <h5 class="text-3xl font-black text-white uppercase tracking-tighter mb-6 italic">JR <span class="text-[#00e5ff]">DRIVING</span></h5>
+                    <p class="text-gray-500 text-sm leading-relaxed max-w-xs font-medium italic">Establishing the standard for professional automotive education in Bangladesh. We prioritize your safety and road mastery above all else.</p>
+                </div>
+
+                <!-- Sitemap -->
+                <div class="text-center lg:text-left">
+                    <h6 class="text-white text-[10px] font-black uppercase tracking-[0.6em] mb-12 opacity-50">Quick Explore</h6>
+                    <ul class="space-y-6 text-gray-500 text-xs font-black uppercase tracking-widest">
+                        <li><a href="#home" class="footer-link">Home Interface</a></li>
+                        <li><a href="#about" class="footer-link">Master Instructor</a></li>
+                        <li><a href="#services" class="footer-link">Academy Programs</a></li>
+                        <li><a href="#contact" class="footer-link">Enrollment</a></li>
+                    </ul>
+                </div>
+
+                <!-- Connect Direct -->
+                <div class="text-center lg:text-left">
+                    <h6 class="text-white text-[10px] font-black uppercase tracking-[0.6em] mb-12 opacity-50">Direct Access</h6>
+                    <div class="space-y-10">
+                        <div>
+                            <p class="text-gray-700 text-[10px] font-black uppercase mb-3">Head Office Hotline</p>
+                            <a href="tel:+8801644937214" class="text-white text-2xl font-black hover:text-[#00e5ff] transition-all">+8801644937214</a>
+                        </div>
+                        <div>
+                            <p class="text-gray-700 text-[10px] font-black uppercase mb-4">Official Channels</p>
+                            <div class="flex justify-center lg:justify-start space-x-8">
+                                <a href="#" class="text-gray-600 hover:text-white transition-all text-2xl"><i class="fab fa-facebook-f"></i></a>
+                                <a href="https://wa.me/8801644937214" class="text-gray-600 hover:text-green-500 transition-all text-2xl"><i class="fab fa-whatsapp"></i></a>
+                                <a href="#" class="text-gray-600 hover:text-white transition-all text-2xl"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timings -->
+                <div class="text-center lg:text-left">
+                    <h6 class="text-white text-[10px] font-black uppercase tracking-[0.6em] mb-12 opacity-50">Academy Timing</h6>
+                    <div class="space-y-6 text-gray-500 text-[10px] font-black uppercase tracking-[0.3em]">
+                        <div class="flex justify-between border-b border-white/5 pb-3"><span>Sat - Thu</span> <span class="text-white italic">08:00 - 21:00</span></div>
+                        <div class="flex justify-between border-b border-white/5 pb-3"><span>Friday</span> <span class="text-red-500">Closed</span></div>
+                        <div class="flex justify-between pt-6 text-white italic"><span>Support Inquiries</span> <span>24/7</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Last Part: Credits & Copyright (Improved Visibility) -->
+            <div class="pt-16 border-t border-white/10 flex flex-col lg:flex-row justify-between items-center gap-10">
+                <div class="text-center lg:text-left">
+                    <div class="text-[11px] font-black uppercase tracking-[0.4em] text-white/40 mb-2">
+                        &copy; <span id="year"></span> <span class="text-white/80">JR Driving Center</span>.
+                    </div>
+                </div>
+
+<div class="developed-credit group">
+                        <span class="text-[9px] font-bold uppercase tracking-[0.2em] text-white/40 mr-2">Developed by</span> 
+                        <span class="text-[#00e5ff] italic font-black text-xs tracking-[0.4em] group-hover:tracking-[0.6em] transition-all duration-500 cursor-default">Aishorjo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Action -->
+    <a href="https://wa.me/8801644937214" class="fixed bottom-10 right-10 w-20 h-20 bg-[#25D366] text-white rounded-[2rem] flex items-center justify-center text-4xl shadow-[0_20px_50px_rgba(37,211,102,0.4)] z-50 hover:scale-110 active:scale-95 transition-all">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Dynamic Year Detection
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Navbar Scroll Logic
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('nav-glass');
+                navbar.classList.remove('py-6');
+                navbar.classList.add('py-4');
+            } else {
+                navbar.classList.remove('nav-glass');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-6');
+            }
+        });
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const target = document.querySelector(targetId);
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Form Submission logic
+        function handleSubmit() {
+            const name = document.getElementById('formName').value;
+            const phone = document.getElementById('formPhone').value;
+            const status = document.getElementById('status');
+            const form = document.getElementById('contactForm');
+
+            if(!name || !phone) {
+                status.textContent = "Error: Fill all fields";
+                status.className = "text-red-500 bg-red-500/5 mt-8 px-6 py-6 rounded-2xl text-[10px] font-black uppercase tracking-[0.4em]";
+                status.classList.remove('hidden');
+                return;
+            }
+
+            status.textContent = "Processing Application...";
+            status.className = "text-[#00e5ff] bg-[#00e5ff]/5 mt-8 px-6 py-6 rounded-2xl text-[10px] font-black uppercase tracking-[0.4em]";
+            status.classList.remove('hidden');
+            form.style.opacity = "0.2";
+            form.style.pointerEvents = "none";
+
+            setTimeout(() => {
+                status.textContent = "Success! We will contact you soon.";
+                status.className = "text-green-500 bg-green-500/5 mt-8 px-6 py-6 rounded-2xl text-[10px] font-black uppercase tracking-[0.4em]";
+                form.reset();
+                setTimeout(() => {
+                    status.classList.add('hidden');
+                    form.style.opacity = "1";
+                    form.style.pointerEvents = "auto";
+                }, 4000);
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
